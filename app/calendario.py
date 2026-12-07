@@ -5899,6 +5899,10 @@ class Widget(tk.Tk):
 
         self.lienzo = tk.Canvas(self, bg=C["fondo"], highlightthickness=0)
         self.lienzo.pack(fill="both", expand=True)
+        self.title(f"Calendario v{VERSION}")
+        # versión siempre visible (para identificarla en capturas); vive fuera del lienzo, que se repinta entero
+        self._etq_version = tk.Label(self, text=f"v{VERSION or '?'}", bg=C["fondo"], fg=C["texto_tenue"], font=letra(7), bd=0, padx=2, pady=0)
+        self._etq_version.place(relx=1.0, rely=1.0, anchor="se")
 
         self.lienzo.bind("<Button-1>", self._inicio_arrastre)
         self.lienzo.bind("<B1-Motion>", self._arrastrar)
@@ -6200,7 +6204,7 @@ class Widget(tk.Tk):
             pystray.MenuItem("Salir", en_hilo_tk(self._salir)),
         )
         try:
-            self.bandeja = pystray.Icon("calendario", imagen, "Calendario", menu)
+            self.bandeja = pystray.Icon("calendario", imagen, f"Calendario v{VERSION}", menu)
             threading.Thread(target=self.bandeja.run, daemon=True).start()
             log("Icono de bandeja activo")
         except Exception as exc:
@@ -7334,6 +7338,7 @@ class Widget(tk.Tk):
         try:
             self.configure(bg=C["fondo"])
             self.lienzo.configure(bg=C["fondo"])
+            self._etq_version.configure(bg=C["fondo"], fg=C["texto_tenue"])
         except Exception:
             pass
         log(f"Tema: {tema} ({'claro' if tema_claro_activo() else 'oscuro'})")
