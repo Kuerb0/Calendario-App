@@ -1,2 +1,1 @@
-Actualizar ya no abre ningún asistente: el Calendario se cierra, se actualiza con una barra de progreso sencilla y se vuelve a abrir solo.
-Se comprueba que la descarga llega entera (SHA-256) y se guarda una copia de la versión actual: si la nueva no arranca, vuelve sola a la anterior.
+La versión se ve siempre en la ventana, en el título y en el icono de la bandeja.
